@@ -1,0 +1,20 @@
+import assert from 'node:assert';
+import { checkClaim, offlineAgent } from './rules.js';
+import handler from './api/agent.js';
+const T = '2026-12-26';
+assert.equal(checkClaim({ type: 'atm', txn_date: '2026-12-14' }, T).compensation_inr, 700);
+assert.equal(checkClaim({ type: 'upi_p2p', txn_date: '2026-12-25' }, T).compensation_inr, 0);
+assert.equal(checkClaim({ type: 'atm', txn_date: '2026-12-01', refund_date: '2026-12-08' }, T).compensation_inr, 200);
+assert.throws(() => checkClaim({ type: 'atm', txn_date: '2026-02-31' }, T));
+assert.equal(offlineAgent('ATM se 2000 rupaye kat gaye, 12 din pehle', T).claim.compensation_inr, 700);
+assert.equal(offlineAgent('Dukaan pe UPI se 450 rs kate 9 din pehle', T).claim.compensation_inr, 400);
+assert.equal(offlineAgent('Dost ko UPI se ₹1500 bheje the kal', T).claim.type, 'upi_p2p');
+assert.ok(offlineAgent('paise kat gaye', T).ask);
+// agent loop with a mocked Gemini: bad date first, then self-correction
+process.env.GEMINI_API_KEY = 'x';
+const replies = [{ type: 'atm', txn_date: 'bad' }, { type: 'atm', txn_date: '2026-01-01' }];
+globalThis.fetch = async () => ({ ok: true, json: async () => ({ candidates: [{ content: { role: 'model', parts: [{ functionCall: { name: 'check_claim', args: replies.shift() } }] } }] }) });
+let body; const res = { status() { return this; }, json(b) { body = b; } };
+await handler({ method: 'POST', body: { text: 'atm' } }, res);
+assert.ok(body.claim && body.trace.some(x => x.startsWith('error')));
+console.log('All tests passed');
