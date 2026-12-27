@@ -1,101 +1,90 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PaisaWapas - AI agent for failed payments</title>
 <style>
-:root{--bg:#f3f7f5;--card:#fff;--ink:#10221a;--mut:#5b7066;--line:#dbe8e1;--brand:#0b7a50;--soft:#e6f3ec}
-@media (prefers-color-scheme:dark){:root{--bg:#0c1411;--card:#14201b;--ink:#e8f2ed;--mut:#98ada3;--line:#263a31;--brand:#35b981;--soft:#1b2f26}}
+:root{--bg:#f3f7f5;--card:#fff;--ink:#10221a;--mut:#5b7066;--line:#dbe8e1;--brand:#0b7a50;--soft:#e6f3ec;--warn:#fff4df}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1411;--card:#14201b;--ink:#e8f2ed;--mut:#98ada3;--line:#263a31;--brand:#35b981;--soft:#1b2f26;--warn:#3b2e18}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(135deg,#064e36,#0f9a66);color:#fff;padding:36px 16px 76px;text-align:center}
-header h1{margin:0;font-size:2.4rem;letter-spacing:-.02em}header p{margin:8px auto 0;max-width:520px;opacity:.95}
-main{max-width:680px;margin:-52px auto 0;padding:0 16px 32px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 8px 24px rgba(0,40,25,.08);animation:up .35s ease both}
-@keyframes up{from{opacity:0;transform:translateY(10px)}}
-@media (prefers-reduced-motion:reduce){.card{animation:none}}
-label,h2{font-weight:650;font-size:1.05rem;margin:0 0 8px;display:block}
-textarea{width:100%;min-height:96px;font:inherit;color:inherit;background:var(--bg);padding:12px;border:1px solid var(--line);border-radius:12px;resize:vertical}
-textarea:focus,button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-button{font:inherit;border:0;border-radius:12px;padding:11px 18px;background:var(--brand);color:#fff;font-weight:600;cursor:pointer;margin:10px 8px 0 0}
-#go{width:100%;margin-right:0}button.alt{background:var(--soft);color:var(--ink);font-weight:500;font-size:.9rem;border-radius:99px;padding:8px 14px}
-button:disabled{opacity:.6;cursor:wait}
-.money{font-size:3.4rem;line-height:1.2;font-weight:800;color:var(--brand)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-.stats div{background:var(--soft);border-radius:12px;padding:10px;text-align:center;font-weight:700}
-.stats small{display:block;font-weight:400}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:14px;border-radius:12px;font-size:.88rem;margin:0}
-ol{padding-left:20px;margin:0}li{margin-bottom:6px}
-small,.muted{color:var(--mut)}a{color:var(--brand)}footer{text-align:center;margin-top:20px}
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:.9rem}
-.how b{display:block;font-size:1.6rem}
-</style></head><body><header><h1>PaisaWapas 💸</h1>
-<p>Payment fail hua aur paise kat gaye? Bank late ho to <b>₹100 per day</b> aapka haq ho sakta hai.</p></header>
+header{background:linear-gradient(135deg,#064e36,#0f9a66);color:#fff;padding:32px 16px 72px;text-align:center}header h1{margin:0;font-size:2.25rem;letter-spacing:-.02em}header p{margin:8px auto 0;max-width:560px}
+main{max-width:700px;margin:-48px auto 0;padding:0 14px 32px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px;box-shadow:0 8px 24px rgba(0,40,25,.07)}
+label,h2{font-weight:700;font-size:1.05rem;margin:0 0 8px;display:block}textarea{width:100%;min-height:104px;font:inherit;color:inherit;background:var(--bg);padding:12px;border:1px solid var(--line);border-radius:12px;resize:vertical}textarea:focus,button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+button{font:inherit;border:0;border-radius:12px;padding:11px 16px;background:var(--brand);color:#fff;font-weight:650;cursor:pointer;margin:9px 7px 0 0}#go{width:100%;margin-right:0}button.alt{background:var(--soft);color:var(--ink);font-weight:500;font-size:.9rem;border-radius:99px;padding:8px 12px}button:disabled{opacity:.6;cursor:wait}
+.money{font-size:3rem;line-height:1.2;font-weight:800;color:var(--brand)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stats div{background:var(--soft);border-radius:12px;padding:9px;text-align:center;font-weight:700}.stats small{display:block;font-weight:400}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:13px;border-radius:12px;font-size:.88rem;margin:0}ol{padding-left:20px;margin:0}li{margin-bottom:7px}small,.muted{color:var(--mut)}a{color:var(--brand)}footer{text-align:center;margin-top:18px}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:.9rem}.how b{display:block;font-size:1.6rem}.notice{background:var(--warn);border-radius:12px;padding:11px;margin-top:10px}.examples{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stats div:last-child{grid-column:1/-1}.how{font-size:.78rem}}
+</style>
+</head>
+<body>
+<header><h1>PaisaWapas 💸</h1><p>Payment fail hua aur paise kat gaye? RBI rules ke under delay compensation <b>₹100 per day</b> ho sakta hai—eligibility transaction type aur facts par depend karti hai.</p></header>
 <main>
 <div class="card">
 <label for="q">Kya hua? Apne words mein likhiye</label>
 <textarea id="q" maxlength="600" placeholder="ATM se 2000 rupaye kat gaye par cash nahi nikla, 12 din pehle"></textarea>
 <button id="go">Check my money</button>
-<div id="ex"></div>
-<small>🔒 Account number, card number, PIN ya OTP kabhi mat likhiye.</small>
+<div class="examples" id="ex"></div>
+<small>🔒 Account number, card number, PIN, password ya OTP kabhi mat likhiye.</small>
 </div>
 <div id="out" aria-live="polite"></div>
-<div class="card how"><div><b>💬</b>Problem batao</div><div><b>⚖️</b>Agent RBI rule lagata hai</div><div><b>📄</b>Letter aur next step lo</div></div>
-<footer><small>Rule source: <a id="src" target="_blank" rel="noopener">RBI Directions, 2026</a>. Only for failed transactions that are not the customer's fault, not fraud or money sent to a wrong person. Information only, not legal advice.</small></footer>
+<div class="card how"><div><b>💬</b>Problem batao</div><div><b>⚖️</b>RBI rule check</div><div><b>📄</b>Letter aur next step</div></div>
+<footer><small>Rule source: <a id="src" target="_blank" rel="noopener">RBI Directions, 2026</a>. Only for eligible failed domestic transactions not attributable to the customer. Not for fraud, unauthorised payments or wrong-recipient transfers. Information only, not legal advice.</small></footer>
 </main>
 <script type="module">
 import { offlineAgent, SOURCE } from './rules.js';
 const $ = id => document.getElementById(id);
 $('src').href = SOURCE;
 const el = (tag, text, parent, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; parent.append(e); return e; };
-for (const t of ['ATM se 2000 rupaye kat gaye par cash nahi nikla, 12 din pehle',
-  'Dukaan pe UPI se 450 rs kate, dukaandar ko nahi mile, 9 din pehle', 'Dost ko UPI se ₹1500 bheje the kal, use nahi mile'])
-  el('button', t, $('ex'), 'alt').onclick = () => { pending = ''; $('q').value = t; run(); };
-
+const examples = [
+ 'ATM se 2000 rupaye kat gaye par cash nahi nikla, 12 din pehle',
+ 'Dukaan pe UPI se 450 rs kate, dukaandar ko nahi mile, 9 din pehle',
+ 'Dost ko UPI se ₹1500 bheje the kal, use nahi mile'
+];
+for (const example of examples) el('button', example, $('ex'), 'alt').onclick = () => { pending = ''; $('q').value = example; run(); };
 let pending = '';
 async function run() {
-  const typed = $('q').value.trim();
-  if (!typed) return;
-  const text = (pending ? pending + '. ' + typed : typed).slice(-600);
-  $('go').disabled = true; $('out').textContent = 'Agent kaam kar raha hai…';
-  let data, mode = 'AI agent';
-  try {
-    const r = await fetch('api/agent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
-    if (!r.ok) throw 0;
-    data = await r.json();
-  } catch { data = offlineAgent(text); mode = 'Backup mode (rule-based, no AI)'; }
-  pending = data.ask ? text : '';
-  render(data, mode); $('go').disabled = false;
-  if (data.ask) { $('q').value = ''; $('q').placeholder = 'Apna jawab yahan likhiye'; $('q').focus(); }
-  else $('out').scrollIntoView({ behavior: 'smooth' });
+ const typed = $('q').value.trim(); if (!typed) return;
+ const text = (pending ? pending + '. ' + typed : typed).slice(-600);
+ $('go').disabled = true; $('out').textContent = 'Agent kaam kar raha hai…';
+ let data, mode = 'AI agent';
+ try { const r = await fetch('/api/agent', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})}); if (!r.ok) throw new Error('API unavailable'); data = await r.json(); }
+ catch { data = offlineAgent(text); mode = 'Backup mode (rule-based, no AI)'; }
+ pending = data.ask ? text : '';
+ render(data, mode); $('go').disabled = false;
+ if (data.ask) { $('q').value = ''; $('q').placeholder = 'Apna jawab yahan likhiye'; $('q').focus(); }
+ else $('out').scrollIntoView({behavior:'smooth'});
 }
-
-const nice = s => new Date(s).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const nice = s => new Date(s + 'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 function render(d, mode) {
-  const out = $('out'); out.textContent = '';
-  const card = () => el('div', '', out, 'card');
-  if (d.ask) { const q = card(); el('h2', '🤔 Agent ka sawaal', q); el('p', d.ask, q); }
-  if (d.claim) {
-    const c = d.claim, a = card();
-    el('div', c.label, a, 'muted'); el('div', '₹' + c.compensation_inr.toLocaleString('en-IN'), a, 'money');
-    el('div', c.compensation_inr ? `Muavza ${c.refund_date ? '' : 'aaj tak '}(₹100 per day)` : 'Abhi koi muavza nahi banta', a);
-    const st = el('div', '', a, 'stats');
-    for (const [k, v] of [['Payment date', nice(c.txn_date)], ['RBI deadline', nice(c.deadline)], ['Delay', c.delay_days + ' din']]) el('small', k, el('div', v, st));
-    const n = card(); el('h2', 'Ab kya karein', n);
-    const ol = el('ol', '', n); d.next.split(/\d\) /).filter(Boolean).forEach(x => el('li', x.trim(), ol));
-    const l = card(); el('h2', 'Complaint letter', l); el('pre', d.letter, l);
-    el('button', '📋 Copy letter', l).onclick = e => navigator.clipboard.writeText(d.letter).then(() => e.target.textContent = 'Copied ✓');
-    el('button', '📲 WhatsApp', l, 'alt').onclick = () => open('https://wa.me/?text=' + encodeURIComponent(d.letter), '_blank', 'noopener');
-    el('button', '⏰ 30 din ka reminder', l, 'alt').onclick = reminder;
+ const out = $('out'); out.textContent = '';
+ if (d.ask) { const q = el('div','',out,'card'); el('h2','🤔 Agent ka sawaal',q); el('p',d.ask,q); }
+ if (d.claim) {
+  const c=d.claim, a=el('div','',out,'card'); el('div',c.label,a,'muted');
+  if (c.user_is_compensation_payee) {
+   el('div','₹'+Number(c.user_compensation_inr).toLocaleString('en-IN'),a,'money');
+   el('div',c.user_compensation_inr ? 'Indicative compensation for you (₹100 per eligible delay day)' : 'Abhi koi delay compensation calculate nahi hota',a);
+  } else {
+   el('div','₹'+Number(c.compensation_inr).toLocaleString('en-IN'),a,'money');
+   el('div','Potential compensation for the beneficiary — not automatically payable to the sender.',a);
   }
-  const t = card(); el('b', `Agent steps · ${mode}`, t); el('pre', d.trace.join('\n'), t);
+  if (c.status==='overdue') el('div',`TAT deadline ${nice(c.deadline)} ke baad ${c.delay_days} calendar day(s)`,a,'notice');
+  if (c.refund_date) el('div',`Reversal date: ${nice(c.refund_date)}. Calculation stops on this date.`,a,'notice');
+  const st=document.createElement('div'); st.className='stats'; a.append(st);
+  for (const [k,v] of [['Payment date',nice(c.txn_date)],['RBI deadline',nice(c.deadline)],['Delay',c.delay_days+' din']]) { const cell=el('div','',st); el('small',k,cell); el('span',v,cell); }
+  const n=el('div','',out,'card'); el('h2','Ab kya karein',n); el('p',d.next,n);
+  const l=el('div','',out,'card'); el('h2','Complaint letter',l); el('pre',d.letter,l);
+  el('button','📋 Copy letter',l).onclick=e=>navigator.clipboard.writeText(d.letter).then(()=>e.target.textContent='Copied ✓').catch(()=>{e.target.textContent='Copy unavailable';});
+  el('button','📲 WhatsApp',l,'alt').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(d.letter),'_blank','noopener');
+  el('button','⏰ 30 din ka reminder',l,'alt').onclick=reminder;
+ }
+ const t=el('div','',out,'card'); el('b',`Agent steps · ${mode}`,t); el('pre',(d.trace||[]).join('\n'),t);
 }
-
-function reminder() {
-  const ymd = d => d.toISOString().slice(0, 10).replaceAll('-', '');
-  const day = new Date(Date.now() + 30 * 864e5);
-  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PaisaWapas//EN','BEGIN:VEVENT',`UID:${Date.now()}@paisawapas`,
-    `DTSTAMP:${ymd(new Date())}T000000Z`, `DTSTART;VALUE=DATE:${ymd(day)}`,
-    'SUMMARY:Bank complaint: if no reply, file at cms.rbi.org.in','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-  a.download = 'follow-up.ics'; a.click();
+function reminder(){
+ const ymd=d=>d.toISOString().slice(0,10).replaceAll('-','');
+ const day=new Date(Date.now()+30*86_400_000);
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PaisaWapas//EN','BEGIN:VEVENT',`UID:${Date.now()}@paisawapas`,`DTSTAMP:${ymd(new Date())}T000000Z`,`DTSTART;VALUE=DATE:${ymd(day)}`,'SUMMARY:Follow up on bank failed-payment complaint','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='paisawapas-follow-up.ics'; a.click(); URL.revokeObjectURL(a.href);
 }
-$('go').onclick = run;
-</script></body></html>
+$('go').onclick=run;
+</script>
+</body></html>
