@@ -42,8 +42,7 @@ Dear Sir/Madam,
 On ${c.txn_date}, ${amount ? 'Rs ' + amount : '[amount]'} was debited from my account for a transaction that failed (${c.label}).
 Transaction ID / UTR: [fill in]
 ${c.refund_date ? `The amount was reversed only on ${c.refund_date}.` : 'The amount has not been reversed yet.'}
-
-Under the RBI (Digital Payments - Customer Protection) Directions, 2026 and the earlier TAT framework, reversal was due by ${c.deadline} (${c.tat}).
+Under the RBI (Digital Payments - Customer Protection) Directions, 2026, reversal was due by ${c.deadline} (${c.tat}).
 ${c.delay_days ? `The delay is ${c.delay_days} day(s). Please ${c.refund_date ? '' : 'reverse the amount and '}credit compensation of Rs ${c.compensation_inr} at Rs 100 per day${c.refund_date ? '' : ' (counted up to today, and still increasing)'}.` : 'Please make sure it is reversed within this time limit.'}
 
 Regards,
