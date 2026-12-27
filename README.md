@@ -24,3 +24,10 @@ If there is no key, the quota is over or the API is down, a rule-based backup ru
 Failed transactions only (not fraud or wrong-recipient transfers). Days are calendar days. No bank integration: the user files the complaint. Gemini receives the typed message, so do not enter account, card or OTP details.
 
 Source: [RBI (Digital Payments - Customer Protection) Directions, 2026](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13807)
+Live Project
+
+"Open PaisaWapas" (https://paisawapas-snowy.vercel.app/)
+
+Project Demo Video
+
+"Watch the PaisaWapas Demo" (https://youtube.com/shorts/d-BCnPadqCI?si=UAs_ecwXVIwoPrbK)
